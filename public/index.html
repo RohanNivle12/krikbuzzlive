@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live</title><link rel="stylesheet" href="/style.css"></head><body>
+<div id="login" hidden><form id="auth" class="card">
+<h1>Krikbuzz Live</h1><p id="authTitle">Log in to predict and chat</p>
+<label id="nameRow" hidden>Name<input name="name" autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+<p id="authError" class="error" role="alert"></p>
+<button id="submit">Log in</button>
+<button type="button" id="mode" class="link">New here? Create an account</button>
+<button type="button" id="guest" class="link">Watch without logging in</button>
+</form></div>
+<div id="app" hidden>
+<aside><h2 class="logo">Krikbuzz <em>Live</em></h2><nav><a href="#top">Home</a><a href="#boardCard">Leaderboard</a><a href="#predict">Predictions</a><a href="#chatTab">Fan chat</a><a href="#askTab">Ask the match</a><a href="#real">Real matches</a></nav></aside>
+<div class="content" id="top">
+<header><span class="pill">Demo live</span><strong>Nanded Strikers vs Deccan Falcons</strong><span id="status" role="status">Connecting…</span><button id="theme" class="alt">Light mode</button><button id="bell" class="alt" aria-expanded="false">🔔 <b id="count">0</b><span class="sr"> notifications</span></button><span id="who"></span><button id="logout"></button></header>
+<ul id="alerts" class="card" hidden><li>No alerts yet.</li></ul>
+<div class="hero" aria-live="polite"><h1 id="score">Loading score…</h1><p id="meta"></p><div id="over" aria-label="This over"></div></div>
+<div id="tabs"><button data-view="liveView">Live feed</button><button data-view="cardView">Scorecard</button><button data-view="statsView">Stats</button><button data-view="commView">Commentary</button></div>
+<main>
+<div class="col">
+<section class="card view" id="cardView" hidden></section><section class="card view" id="statsView" hidden></section><section class="card view" id="commView" hidden><h2>Commentary</h2><ol id="comm"></ol></section>
+<div class="pair view" id="liveView"><div class="field" aria-hidden="true"><div class="strip"></div><b id="big">–</b></div>
+<section class="card"><h2>Ball by ball</h2><ol id="feed"><li>Waiting for the first ball.</li></ol></section></div>
+<div class="pair"><section class="card" id="boardCard"><h2>Leaderboard</h2><ol id="board"></ol></section>
+<section class="card"><h2>Match summary</h2><div id="summary">No balls yet.</div></section></div>
+<section class="card" id="admin" hidden><h2>Admin panel</h2><p id="adminInfo"></p><button id="next">Bowl next ball</button> <button id="pause" class="alt">Pause 30 seconds</button></section>
+<section class="card" id="real"><h2>Real matches</h2><p>Data can run a few minutes behind.</p><div id="realList">Loading…</div></section>
+</div>
+<div class="col">
+<section class="card" id="predict"><h2 id="openLabel">Predict the next over</h2><p>How many runs will it go for?</p><div id="buckets"><button>0-5</button><button>6-10</button><button>11+</button></div></section>
+<section class="card" id="chatTab"><h2>Fan chat</h2><ul id="chat" aria-live="polite"></ul><form id="say" class="row"><input aria-label="Chat message" placeholder="Type a message" required maxlength="200"><button>Send</button></form></section>
+<section class="card" id="askTab"><h2>Ask the match</h2><ul id="thread" aria-live="polite"><li class="bot">Hi! Ask me about the demo match, like “Who is the top scorer?”</li></ul><form id="ask" class="row"><input aria-label="Question" placeholder="Type your question" required maxlength="200" autocomplete="off"><button>Send</button></form></section>
+</div></main><footer><span id="conn"></span><span id="updated"></span></footer></div></div>
+<p id="notice" role="alert" hidden></p>
+<script src="/app.js"></script><script src="/extras.js"></script></body></html>
