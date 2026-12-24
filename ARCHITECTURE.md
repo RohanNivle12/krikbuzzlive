@@ -32,5 +32,7 @@ Browser ──HTTP──> server.js ──> auth.js / ai.js / scorecard.js ─�
 
 Fix: run several hub instances with Redis pub/sub, move to Postgres, run one dedicated simulator, and drop slow clients.
 
-## Not built
-Redis scaling (G1), innings summary (G2), bonus features, full contract tests.
+## Scaling and extras
+With `REDIS_URL`, every ball is published on a Redis channel and each instance delivers it to its own sockets. A Redis lock selects one simulator. A reconnecting client can get a ball twice (once from replay, once from Redis); the client ignores any `seq` it has already shown.
+When an innings ends, three highlights are computed from stored balls and stored in `summaries`. The LLM may add one intro sentence, rejected if it contains an unknown number.
+Not built: real Web Push with the page closed.

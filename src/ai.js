@@ -91,3 +91,11 @@ export async function ask(question, balls) {
   const key = keys.find(k => k.toLowerCase() === clean) ?? (clean === 'none' ? null : keywordKey(q, f));
   return Object.hasOwn(f, key) ? f[key] : `I can't answer that from this match's data. ${HELP}`;
 }
+
+// Same digit guard as commentary: no number may appear that the highlights did not contain.
+export async function summarize(lines) {
+  const text = lines.join(' ');
+  const out = await llm('Write one upbeat sentence summarising this innings using only these facts. Invent nothing. Write numbers as digits.', text);
+  const known = text.match(/\d+/g) || [];
+  return out && out.length < 220 && (out.match(/\d+/g) || []).every(n => known.includes(n)) ? out : null;
+}

@@ -29,6 +29,7 @@ new MutationObserver(records => {
   if (!unread) $('#alerts').querySelector('li:only-child')?.textContent === 'No alerts yet.' && $('#alerts').replaceChildren();
   $('#alerts').prepend(el('li', `${mark === 'W' ? 'Wicket' : 'Six'} at ${li.children[0].textContent}`));
   while ($('#alerts').children.length > 5) $('#alerts').lastChild.remove();
+  if (mark === 'W' && window.Notification?.permission === 'granted') new Notification('Wicket!', { body: `Wicket at ${li.children[0].textContent}` });
   $('#count').textContent = ++unread;
 }).observe($('#feed'), { childList: true });
 new MutationObserver(() => $('#conn').textContent = `Connection: ${$('#status').textContent}`)
@@ -61,3 +62,11 @@ $('#next').onclick = guard(async () => { await api(`${base}/simulate`, {}); });
 $('#pause').onclick = guard(async () => { await api('/api/admin/pause', {}); await admin(); });
 every(card, 4000);
 every(admin, 5000);
+
+$('#bell').addEventListener('click', () => window.Notification?.requestPermission?.());
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+async function innings() {
+  const { summaries } = await api(`${base}/summaries`);
+  $('#innSummary').replaceChildren(...summaries.flatMap(s => [el('h2', `Innings ${s.innings} summary`), el('p', s.intro), ...s.highlights.map(t => el('p', `• ${t}`))]));
+}
+every(innings, 15000);

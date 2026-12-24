@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS balls(seq INTEGER PRIMARY KEY, game INT, innings INT,
 CREATE INDEX IF NOT EXISTS balls_game ON balls(game, innings, over);
 CREATE TABLE IF NOT EXISTS predictions(user_id INT, game INT, innings INT, over INT, bucket TEXT, points INT,
   UNIQUE(user_id, game, innings, over));
+CREATE TABLE IF NOT EXISTS summaries(game INT, innings INT, data TEXT, PRIMARY KEY(game, innings));
 CREATE TABLE IF NOT EXISTS chat(id INTEGER PRIMARY KEY, user_id INT, name TEXT, text TEXT, at INT);`);
 export const all = (sql, ...a) => db.prepare(sql).all(...a);
 export const get = (sql, ...a) => db.prepare(sql).get(...a);

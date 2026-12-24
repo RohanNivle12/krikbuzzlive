@@ -5,14 +5,14 @@ import { signup, login, requireUser } from './auth.js';
 import { ask, isAbusive, facts } from './ai.js';
 import { realMatches } from './real.js';
 import { openOver, BUCKETS } from './game.js';
-import { attach, broadcast, tick, sim, clients } from './live.js';
+import { attach, broadcast, tick, sim, clients, initRedis, isLeader } from './live.js';
 import { scorecard } from './scorecard.js';
 
 const { ADMIN_EMAIL, ADMIN_PASSWORD, PORT = 3000 } = process.env;
 if (ADMIN_EMAIL && !get('SELECT 1 FROM users WHERE email=?', ADMIN_EMAIL.toLowerCase()))
   signup({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD, name: 'Admin' }, 'admin');
 
-const FILES = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'], '/extras.js': ['extras.js', 'text/javascript'] };
+const FILES = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'], '/extras.js': ['extras.js', 'text/javascript'], '/sw.js': ['sw.js', 'text/javascript'], '/manifest.json': ['manifest.json', 'application/manifest+json'] };
 const hits = new Map();
 function rateLimit(key, max, ms) {
   const now = Date.now(), recent = (hits.get(key) || []).filter(t => now - t < ms);
@@ -45,6 +45,7 @@ async function api(req, url) {
   if (!m) throw { status: 404, message: 'Not found' };
   const action = m[1];
   if (!action) return match();
+  if (!post && action === 'summaries') return { summaries: all('SELECT data FROM summaries ORDER BY game DESC, innings DESC LIMIT 2').map(r => JSON.parse(r.data)).reverse() };
   if (!post && action === 'scorecard') return { innings: scorecard(gameBalls(lastBall()?.game ?? 1)) };
   if (!post && action === 'summary') { const f = facts(gameBalls(lastBall()?.game ?? 1)); return { lines: [f.score, f.top_scorer, f.top_wicket_taker].filter(Boolean) }; }
   if (!post && action === 'balls') return { balls: ballsSince(Number(url.searchParams.get('since')) || 0) };
@@ -92,6 +93,7 @@ const server = http.createServer(async (req, res) => {
     send(e.status || 500, 'application/json', JSON.stringify({ error: e.status ? e.message : 'Server error' }));
   }
 });
+await initRedis();
 attach(server);
 server.listen(PORT, () => console.log(`http://localhost:${PORT}`));
-setInterval(() => { if (Date.now() < sim.pausedUntil) return; try { tick(); } catch (e) { console.error(e); } }, 2000);
+setInterval(async () => { if (Date.now() < sim.pausedUntil) return; try { if (await isLeader()) tick(); } catch (e) { console.error(e); } }, 2000);

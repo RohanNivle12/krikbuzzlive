@@ -25,3 +25,11 @@ export function scorecard(balls) {
         'Dot balls': dots, 'Run rate': list.at(-1).score.runRate } }];
   });
 }
+
+export function highlights(c) {
+  const bat = [...c.batting].sort((a, b) => b.runs - a.runs)[0];
+  const bowl = [...c.bowling].sort((a, b) => b.wickets - a.wickets || a.runs - b.runs)[0];
+  return [`${bat.name} top-scored with ${bat.runs} off ${bat.balls} balls.`,
+    `${bowl.name} took ${bowl.wickets} wicket${bowl.wickets === 1 ? '' : 's'} for ${bowl.runs} runs.`,
+    `${c.team} finished on ${c.total.runs}/${c.total.wickets} with ${c.stats.Fours} fours and ${c.stats.Sixes} sixes.`];
+}

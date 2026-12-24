@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live</title><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#06122b"><link rel="stylesheet" href="/style.css"></head><body>
 <div id="login" hidden><form id="auth" class="card">
 <h1>Krikbuzz Live</h1><p id="authTitle">Log in to predict and chat</p>
 <label id="nameRow" hidden>Name<input name="name" autocomplete="name"></label>
@@ -22,7 +22,7 @@
 <div class="pair view" id="liveView"><div class="field" aria-hidden="true"><div class="strip"></div><b id="big">–</b></div>
 <section class="card"><h2>Ball by ball</h2><ol id="feed"><li>Waiting for the first ball.</li></ol></section></div>
 <div class="pair"><section class="card" id="boardCard"><h2>Leaderboard</h2><ol id="board"></ol></section>
-<section class="card"><h2>Match summary</h2><div id="summary">No balls yet.</div></section></div>
+<section class="card"><h2>Match summary</h2><div id="summary">No balls yet.</div><div id="innSummary"></div></section></div>
 <section class="card" id="admin" hidden><h2>Admin panel</h2><p id="adminInfo"></p><button id="next">Bowl next ball</button> <button id="pause" class="alt">Pause 30 seconds</button></section>
 <section class="card" id="real"><h2>Real matches</h2><p>Data can run a few minutes behind.</p><div id="realList">Loading…</div></section>
 </div>

@@ -9,7 +9,7 @@ Node 24, built-in SQLite, `ws`, plain HTML/JS.
 
 ## Deploy
 Use any host that runs the Dockerfile with WebSockets. Set the env vars there.
-Run ONE instance, and put `DB_FILE` on a persistent disk (for example `/data/krikbuzz.db`), or data is lost on redeploy.
+Run one instance (or see Scaling), and put `DB_FILE` on a persistent disk (for example `/data/krikbuzz.db`), or data is lost on redeploy.
 
 ## Structure
 - `src/server.js` HTTP routes, rate limit
@@ -27,5 +27,13 @@ Run ONE instance, and put `DB_FILE` on a persistent disk (for example `/data/kri
 - **Rules simplified:** wides and no-balls are 1 run; "3 points" means a neighbouring bucket.
 - **LLM limits:** one commentary call per ball can exceed free-tier limits; the template line stays when a call fails. Moderation falls back to the word list.
 
-## Not done
-G1 Redis scaling, G2 innings summary, bonus features, full contract test coverage.
+## Scaling (G1)
+Set `REDIS_URL` on every instance. Each ball is published to Redis and each instance delivers it to its own sockets. A Redis lock picks one instance to run the simulator.
+Two instances on one machine can share the same `DB_FILE`. Instances on different machines need Postgres instead of SQLite.
+Chat and Ask rate limits are per instance, and the admin pause only affects the instance you hit.
+
+## Extras
+G2 innings summary (3 highlights plus an optional one-line AI intro, number-checked), an offline scorecard (service worker) and wicket notifications through the browser Notification API while the page is open. Real Web Push when the page is closed is not built.
+
+## Tests
+`npm test` runs the rules tests and a contract test covering auth, roles, balls, WebSocket replay, predictions, leaderboard, chat limits and Ask.
